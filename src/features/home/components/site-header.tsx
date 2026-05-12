@@ -20,12 +20,12 @@ export function SiteHeader() {
   return (
     <header
       className={`fixed left-0 top-0 z-40 w-full transition-all duration-500 ${
-        isScrolled ? "pt-4 md:pt-5" : "pt-[34px]"
+        isScrolled ? "pt-0" : "pt-[34px]"
       }`}
     >
       <nav
         aria-label="Primary navigation"
-        className={`header-shell mx-3 flex items-center justify-between px-3 py-3 text-[var(--ivory)] transition-all duration-500 md:mx-6 md:px-4 ${
+        className={`header-shell flex items-center justify-between px-3 py-5 text-[var(--ivory)] transition-all duration-500 md:px-4 ${
           isScrolled ? "header-shell--scrolled" : "header-shell--floating"
         }`}
       >

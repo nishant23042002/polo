@@ -5,8 +5,8 @@ import {
 
 export function SiteFooter() {
   return (
-    <footer className="bg-[var(--obsidian)] px-6 pb-12 pt-24 text-[var(--ivory)] md:px-12 md:pt-32">
-      <div className="mb-24 grid grid-cols-1 gap-12 md:mb-32 md:grid-cols-12 md:gap-8">
+    <footer className="bg-[var(--obsidian)] px-6 pb-16 pt-24 text-[var(--ivory)] md:px-12 md:pt-32">
+      <div className="mb-10 grid grid-cols-1 gap-12 md:my-16 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-6">
           <h3 className="font-editorial mb-8 text-5xl italic leading-none tracking-tighter md:text-7xl">
             Join the
@@ -56,9 +56,7 @@ export function SiteFooter() {
         ))}
       </div>
 
-      <div className="font-editorial border-b border-[rgba(246,241,232,0.1)] pb-12 text-[18vw] italic leading-[0.85] tracking-tighter md:text-[16vw]">
-        Aeterna
-      </div>
+      
 
       <div className="flex flex-col items-start justify-between gap-6 pt-8 md:flex-row md:items-center">
         <span className="text-[9px] uppercase tracking-widest text-[rgba(246,241,232,0.4)]">
