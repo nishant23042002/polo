@@ -1,36 +1,119 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aeterna Polo Landing Page
+
+This project recreates the provided `polotshirt.lovable.app` visual design as a real, local website built with:
+
+- Next.js App Router
+- TypeScript
+- Tailwind CSS
+- Framer Motion
+
+The implementation is intentionally design-only. It does not include authentication, checkout, account flows, form submission logic, or backend services.
+
+## What Is Included
+
+- Promotional announcement bar
+- Fixed editorial navigation
+- Full-viewport hero section
+- Animated textile marquee strip
+- Three-card featured collection
+- Split textile story section
+- Lookbook gallery
+- Testimonial section
+- Large editorial footer and newsletter form styling
+
+## Architecture
+
+```text
+src/
+  app/
+    (store)/
+      page.tsx
+      products/[slug]/
+    error.tsx
+    loading.tsx
+    not-found.tsx
+    layout.tsx
+    globals.css
+  animations/
+  config/
+  constants/
+  features/
+    cart/
+    catalog/
+    home/
+  hooks/
+  providers/
+  services/
+  shared/
+    ui/
+  styles/
+  types/
+  utils/
+public/
+  images/
+    reference photography used by the recreation
+```
+
+The homepage is composed from feature modules while the App Router layer stays intentionally thin. This keeps route files focused on orchestration and leaves reusable UI, content, data access, and state concerns in dedicated folders.
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open the local site in your browser:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Available Scripts
 
-## Learn More
+- `npm run dev` - start the development server
+- `npm run build` - create a production build
+- `npm run lint` - run ESLint
+- `npm run start` - serve the production build locally
 
-To learn more about Next.js, take a look at the following resources:
+## Implementation Notes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- The visible homepage UI is preserved while the code is split into reusable feature components.
+- The animated hero remains a focused client component; the surrounding page composition stays server-first.
+- Repeated content is typed and centralized in `features/catalog/data` and `features/home/data`.
+- Shared visual patterns live in `shared/ui` and `styles`, including design tokens and reusable CSS patterns.
+- App-level metadata is centralized in `config/site.ts`, with route-ready metadata helpers in `utils/seo.ts`.
+- A typed cart provider/reducer scaffold is included for future ecommerce expansion without altering the current UI.
+- `services/catalog-service.ts` provides a small data-access boundary that can later be replaced by API calls.
+- `/products/[slug]` is prepared as a statically generated dynamic route structure for future product detail expansion.
+- All visual assets remain local and optimized through Next.js `Image`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Environment
 
-## Deploy on Vercel
+Copy `.env.example` when a deploy target needs an explicit site URL:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This value is used to build metadata-safe absolute URLs in production.
+
+## Quality Gates
+
+```bash
+npm run lint
+npm run build
+```
+
+Both commands should pass before deployment.
+
+## Scope
+
+This build focuses only on the design and structure visible in the reference template. Interactive commerce features are intentionally left out for a later phase.

@@ -1,0 +1,145 @@
+::selection {
+  background: var(--obsidian);
+  color: var(--ivory);
+}
+
+.font-editorial {
+  font-family: var(--font-cormorant), "Times New Roman", serif;
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  position: absolute;
+  bottom: -0.25rem;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  content: "";
+  transition: width 0.5s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.header-shell {
+  border: 1px solid transparent;
+  border-radius: 999px;
+}
+
+.header-shell--floating {
+  background: rgba(26, 24, 21, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.header-shell--scrolled {
+  border-color: rgba(244, 239, 230, 0.16);
+  background: rgba(26, 24, 21, 0.84);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(18px);
+}
+
+.header-link,
+.header-brand {
+  transition:
+    color 0.35s ease,
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.header-link:hover {
+  opacity: 0.72;
+}
+
+.header-brand:hover {
+  opacity: 0.86;
+}
+
+.header-link:focus-visible,
+.header-brand:focus-visible {
+  outline: 1px solid rgba(244, 239, 230, 0.8);
+  outline-offset: 6px;
+}
+
+.button-solid,
+.button-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 1rem 2rem;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  transition:
+    background-color 0.5s ease,
+    color 0.5s ease,
+    border-color 0.5s ease;
+}
+
+.button-solid {
+  background: var(--ivory);
+  color: var(--obsidian);
+}
+
+.button-solid:hover {
+  background: var(--obsidian);
+  color: var(--ivory);
+}
+
+.button-outline {
+  border: 1px solid rgba(244, 239, 230, 0.4);
+  color: var(--ivory);
+}
+
+.button-outline:hover {
+  background: var(--ivory);
+  color: var(--obsidian);
+}
+
+.marquee-window {
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  width: max-content;
+  white-space: nowrap;
+}
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-33.333333%, 0, 0);
+  }
+}
+
+@media (max-width: 768px) {
+  .button-solid,
+  .button-outline {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
