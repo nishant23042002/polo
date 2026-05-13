@@ -1,4 +1,4 @@
-export type ProductBadge = "New Arrival" | "Limited" | "";
+export type ProductBadge = "New Arrival" | "Limited" | "Signature" | "Online Only" | "";
 
 export interface ProductCardItem {
   slug: string;

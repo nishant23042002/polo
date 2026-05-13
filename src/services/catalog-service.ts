@@ -1,7 +1,7 @@
 import { products } from "@/features/catalog/data/products";
 
 export async function getFeaturedProducts() {
-  return products;
+  return products.slice(0, 3);
 }
 
 export async function getProductBySlug(slug: string) {

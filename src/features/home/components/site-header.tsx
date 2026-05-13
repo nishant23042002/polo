@@ -1,21 +1,48 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { primaryNavigation, utilityNavigation } from "@/constants/navigation";
 
+const isHeaderScrolled = () =>
+  typeof window !== "undefined" && window.scrollY > 18;
+
+const getServerHeaderSnapshot = () => false;
+
+const subscribeToHeaderScroll = (onStoreChange: () => void) => {
+  const syncRestoredHeaderState = () => {
+    onStoreChange();
+    window.requestAnimationFrame(onStoreChange);
+
+    [60, 140, 320, 640, 1000].forEach((delay) => {
+      window.setTimeout(onStoreChange, delay);
+    });
+  };
+
+  window.addEventListener("scroll", onStoreChange, { passive: true });
+  window.addEventListener("pageshow", syncRestoredHeaderState);
+  window.addEventListener("popstate", syncRestoredHeaderState);
+  window.addEventListener("focus", syncRestoredHeaderState);
+  window.visualViewport?.addEventListener("scroll", onStoreChange, { passive: true });
+  document.addEventListener("visibilitychange", syncRestoredHeaderState);
+
+  syncRestoredHeaderState();
+
+  return () => {
+    window.removeEventListener("scroll", onStoreChange);
+    window.removeEventListener("pageshow", syncRestoredHeaderState);
+    window.removeEventListener("popstate", syncRestoredHeaderState);
+    window.removeEventListener("focus", syncRestoredHeaderState);
+    window.visualViewport?.removeEventListener("scroll", onStoreChange);
+    document.removeEventListener("visibilitychange", syncRestoredHeaderState);
+  };
+};
+
 export function SiteHeader() {
-  const [isScrolled, setIsScrolled] = useState(false);
-
-  useEffect(() => {
-    const updateHeaderState = () => {
-      setIsScrolled(window.scrollY > 18);
-    };
-
-    updateHeaderState();
-    window.addEventListener("scroll", updateHeaderState, { passive: true });
-
-    return () => window.removeEventListener("scroll", updateHeaderState);
-  }, []);
+  const isScrolled = useSyncExternalStore(
+    subscribeToHeaderScroll,
+    isHeaderScrolled,
+    getServerHeaderSnapshot,
+  );
 
   return (
     <header

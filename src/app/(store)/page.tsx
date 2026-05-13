@@ -2,6 +2,7 @@ import { CollectionSection } from "@/features/home/components/collection-section
 import { HeroSection } from "@/features/home/components/hero-section";
 import { LookbookSection } from "@/features/home/components/lookbook-section";
 import { MarqueeStrip } from "@/features/home/components/marquee-strip";
+import { PoloLineupSection } from "@/features/home/components/polo-lineup-section";
 import { SiteFooter } from "@/features/home/components/site-footer";
 import { SiteHeader } from "@/features/home/components/site-header";
 import { AnnouncementBar } from "@/features/home/components/announcement-bar";
@@ -16,6 +17,7 @@ export default function StorefrontPage() {
       <HeroSection />
       <MarqueeStrip />
       <CollectionSection />
+      <PoloLineupSection />
       <TextileSection />
       <LookbookSection />
       <TestimonialsSection />
