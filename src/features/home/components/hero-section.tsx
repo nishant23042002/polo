@@ -14,12 +14,12 @@ export function HeroSection() {
         className="absolute inset-0"
       >
         <Image
-          src="/images/hero-BgVa2Ow0.jpg"
+          src="/images/hero-model.png"
           alt="Model in a cream polo against architectural concrete"
           fill
           priority
           sizes="100vw"
-          className="object-cover"
+          className="object-center"
         />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(26,24,21,0.22),transparent_35%,rgba(26,24,21,0.48))]" />
       </motion.div>

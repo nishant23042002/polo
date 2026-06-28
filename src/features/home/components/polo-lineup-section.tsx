@@ -21,7 +21,7 @@ const lineupDetails: Record<string, LineupDetail> = {
     palette: "Charcoal",
     sizes: "XS-XXL",
     finish: "Structured collar",
-    image: "/images/lineup-meridian-pique.jpg",
+    image: "/images/TheMeridianPique.png",
     swatch: "bg-[#383b3d]",
     imageTone: "brightness-[0.94] contrast-[1.02] saturate-[0.88]",
   },
@@ -32,7 +32,7 @@ const lineupDetails: Record<string, LineupDetail> = {
     palette: "Bone White",
     sizes: "S-XXL",
     finish: "Dropped shoulder",
-    image: "/images/lineup-zenith-box-fit.jpg",
+    image: "/images/ZenithBoxFit.png",
     swatch: "bg-[#eee9dd]",
     imageTone: "brightness-[0.98] contrast-[0.96] saturate-[0.82]",
   },
@@ -43,7 +43,7 @@ const lineupDetails: Record<string, LineupDetail> = {
     palette: "Deep Olive",
     sizes: "XS-XL",
     finish: "Ribbed placket",
-    image: "/images/lineup-archivist-knit.jpg",
+    image: "/images/TheArchivistKnit.png",
     swatch: "bg-[#394126]",
     imageTone: "brightness-[0.95] contrast-[1.01] saturate-[0.9]",
   },
@@ -54,7 +54,7 @@ const lineupDetails: Record<string, LineupDetail> = {
     palette: "Ink Black",
     sizes: "XS-XXL",
     finish: "Knit placket",
-    image: "/images/lineup-nocturne-rib.jpg",
+    image: "/images/NocturneRibPolo.png",
     swatch: "bg-[#20242a]",
     imageTone: "brightness-[0.92] contrast-[1.04] saturate-[0.82]",
   },
@@ -65,7 +65,7 @@ const lineupDetails: Record<string, LineupDetail> = {
     palette: "Warm Taupe",
     sizes: "S-XXL",
     finish: "Long sleeve",
-    image: "/images/lineup-atlas-long-sleeve.jpg",
+    image: "/images/AtlasLongSleeve.png",
     swatch: "bg-[#98856b]",
     imageTone: "brightness-[0.97] contrast-[0.98] saturate-[0.82]",
   },
@@ -76,7 +76,7 @@ const lineupDetails: Record<string, LineupDetail> = {
     palette: "Clay Stone",
     sizes: "XS-XL",
     finish: "Resort collar",
-    image: "/images/lineup-solace-resort.jpg",
+    image: "/images/SolaceResortPolo.png",
     swatch: "bg-[#8b6755]",
     imageTone: "brightness-[0.95] contrast-[1.02] saturate-[0.86]",
   },
@@ -87,7 +87,7 @@ const lineupDetails: Record<string, LineupDetail> = {
     palette: "Mist Blue",
     sizes: "XS-XXL",
     finish: "Camp collar",
-    image: "/images/lineup-cove-terry-polo.jpg",
+    image: "/images/CoveTerryPolo.png",
     swatch: "bg-[#667b7c]",
     imageTone: "brightness-[0.97] contrast-[0.98] saturate-[0.84]",
   },
@@ -98,7 +98,7 @@ const lineupDetails: Record<string, LineupDetail> = {
     palette: "Graphite",
     sizes: "S-XXL",
     finish: "Half zip",
-    image: "/images/lineup-monolith-zip-polo.jpg",
+    image: "/images/MonolithZipPolo.png",
     swatch: "bg-[#30302e]",
     imageTone: "brightness-[0.92] contrast-[1.04] saturate-[0.8]",
   },
@@ -110,13 +110,13 @@ export function PoloLineupSection() {
   return (
     <section
       id="lineup"
-      className="bg-[var(--ivory)] py-24 text-[var(--obsidian)] md:py-36"
+      className="bg-[var(--ivory)] pb-24 text-[var(--obsidian)] md:pb-36"
     >
       <div className="mx-auto max-w-[112rem]">
-        <div className="mb-6 bg-[var(--obsidian)] px-6 py-14 text-[var(--ivory)] md:px-10 md:py-16">
+        <div className="mb-6 bg-[var(--ivory)] px-6 py-14 text-[var(--obsidian)] md:px-10 md:py-16">
           <div className="mb-14 grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
             <div>
-              <span className="mb-5 block text-[10px] uppercase tracking-[0.34em] text-[rgba(246,241,232,0.48)]">
+              <span className="mb-5 block text-[10px] uppercase tracking-[0.34em] text-[rgba(26,24,21,0.42)]">
                 Premium Polo Edit
               </span>
               <h2 className="font-editorial max-w-3xl text-5xl leading-[0.98] md:text-7xl">
@@ -125,7 +125,7 @@ export function PoloLineupSection() {
             </div>
 
             <div className="grid gap-8 lg:justify-items-end">
-              <p className="max-w-xl text-sm leading-loose text-[rgba(246,241,232,0.66)] md:text-base">
+              <p className="max-w-xl text-sm leading-loose text-[rgba(26,24,21,0.62)] md:text-base">
                 A clean retail edit of crisp pique, relaxed jersey, rib knit, long sleeve, and resort
                 collar polos. Each piece is styled with the same restrained color language, premium
                 texture, and quiet confidence as the rest of the collection.
@@ -135,7 +135,7 @@ export function PoloLineupSection() {
                 {collectionNotes.map((note) => (
                   <div
                     key={note}
-                    className="border border-[rgba(246,241,232,0.16)] px-4 py-4 text-[10px] uppercase tracking-[0.22em] text-[rgba(246,241,232,0.58)] transition-colors duration-500 hover:border-[rgba(246,241,232,0.42)] hover:text-[var(--ivory)]"
+                    className="border border-[rgba(26,24,21,0.14)] px-4 py-4 text-[10px] uppercase tracking-[0.22em] text-[rgba(26,24,21,0.54)] transition-colors duration-500 hover:border-[rgba(26,24,21,0.34)] hover:text-[var(--obsidian)]"
                   >
                     {note}
                   </div>
@@ -144,29 +144,29 @@ export function PoloLineupSection() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-7 border-y border-[rgba(246,241,232,0.16)] py-6 md:flex-row md:items-end md:justify-between">
+          <div className="flex flex-col gap-7 border-y border-[rgba(26,24,21,0.14)] py-6 md:flex-row md:items-end md:justify-between">
             <div className="grid grid-cols-3 gap-8">
               <div>
                 <div className="font-editorial text-4xl">{String(products.length).padStart(2, "0")}</div>
-                <div className="mt-1 text-[9px] uppercase tracking-[0.24em] text-[rgba(246,241,232,0.42)]">
+                <div className="mt-1 text-[9px] uppercase tracking-[0.24em] text-[rgba(26,24,21,0.42)]">
                   Polos
                 </div>
               </div>
               <div>
                 <div className="font-editorial text-4xl">07</div>
-                <div className="mt-1 text-[9px] uppercase tracking-[0.24em] text-[rgba(246,241,232,0.42)]">
+                <div className="mt-1 text-[9px] uppercase tracking-[0.24em] text-[rgba(26,24,21,0.42)]">
                   Fits
                 </div>
               </div>
               <div>
                 <div className="font-editorial text-4xl">01</div>
-                <div className="mt-1 text-[9px] uppercase tracking-[0.24em] text-[rgba(246,241,232,0.42)]">
+                <div className="mt-1 text-[9px] uppercase tracking-[0.24em] text-[rgba(26,24,21,0.42)]">
                   System
                 </div>
               </div>
             </div>
             <div className="flex items-center justify-between gap-5 md:justify-end">
-              <span className="text-[10px] uppercase tracking-[0.28em] text-[rgba(246,241,232,0.48)]">
+              <span className="text-[10px] uppercase tracking-[0.28em] text-[rgba(26,24,21,0.48)]">
                 New season essentials
               </span>
             </div>

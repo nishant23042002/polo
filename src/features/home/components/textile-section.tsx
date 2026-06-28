@@ -8,7 +8,7 @@ const textileMetrics = [
 
 export function TextileSection() {
   return (
-    <section className="grid min-h-[80vh] grid-cols-1 items-stretch md:grid-cols-2">
+    <section className="grid min-h-[80vh] grid-cols-1 mb-24 items-stretch md:grid-cols-2">
       <div className="flex flex-col justify-center px-6 py-24 md:px-20 md:py-32">
         <span className="mb-6 text-[10px] font-semibold uppercase tracking-[0.4em] text-[var(--olive)]">
           Textile Integrity
@@ -39,9 +39,9 @@ export function TextileSection() {
           The Process
         </a>
       </div>
-      <div className="relative min-h-[60vh] overflow-hidden md:min-h-full">
+      <div className="relative min-h-[60vh] mx-12 overflow-hidden md:min-h-full">
         <Image
-          src="/images/fabric-Ck3MU4fH.jpg"
+          src="/images/fabric-Ck3MU4fH.png"
           alt="Macro fabric detail"
           fill
           sizes="(min-width: 768px) 50vw, 100vw"
